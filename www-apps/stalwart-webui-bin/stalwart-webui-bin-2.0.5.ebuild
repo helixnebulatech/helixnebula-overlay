@@ -6,7 +6,7 @@ EAPI=8
 DESCRIPTION="Web administration panel for the Stalwart mail server (prebuilt)"
 HOMEPAGE="https://github.com/stalwartlabs/webui"
 # No signature or attestation on GitHub: the Manifest hash is the one from the GitHub API
-# (sha256 959f8e7172bcd7e8fd75d1ed1b7e66c53f80119f2bdb22dcad1cf38b92905ddf, checked 2026-10-30).
+# (sha256 152a63f34bb2f470c32fe9c68f97e395994c761303364b392a2ce419b2f06162, checked 2026-11-08).
 # Stalwart reads it from disk (Application.resourceUrl = file://...): it never downloads it itself.
 SRC_URI="https://github.com/stalwartlabs/webui/releases/download/v${PV}/webui.zip -> ${P}.zip"
 S="${WORKDIR}"
@@ -25,4 +25,12 @@ src_unpack() { :; }
 src_install() {
 	insinto /usr/share/stalwart
 	newins "${DISTDIR}/${P}.zip" "webui-${PV}.zip"
+}
+
+pkg_postinst() {
+	elog "Since 2.0.3, signing out no longer revokes the OAuth tokens (upstream decision:"
+	elog "revoking also deleted the consent). The panel wipes them from the browser, but a"
+	elog "token stolen before sign-out stays valid until it expires. Keep accessTokenExpiry"
+	elog "and refreshTokenExpiry (OidcProvider) short; to cut a session at once, delete it"
+	elog "under Connected Applications or change the password."
 }

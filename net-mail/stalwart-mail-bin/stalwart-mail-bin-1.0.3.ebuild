@@ -29,7 +29,7 @@ S="${WORKDIR}"
 # statically linked Rust crates (same list as net-mail/stalwart-mail).
 LICENSE="AGPL-3 Stalwart-SELv2"
 LICENSE+="
-	Apache-2.0 BSD-2 BSD Boost-1.0 CDLA-Permissive-2.0 ISC LGPL-2+ MIT MPL-2.0 Unicode-3.0
+	Apache-2.0 BSD-2 BSD Boost-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0
 	ZLIB BZIP2
 	|| ( CC0-1.0 MIT-0 )
 "
@@ -63,6 +63,18 @@ pkg_postinst() {
 			ewarn "Stalwart 1.0 uses a new database layout: a 0.16.x database is NOT upgraded"
 			ewarn "in place. Stop the service and migrate it first with stalwart-migrate:"
 			ewarn "https://stalw.art/docs/migration/upgrade-0-16/"
+			break
+		fi
+	done
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.0.2; then
+			ewarn "Upgrading from ${v}: two manual steps (https://github.com/stalwartlabs/stalwart/releases):"
+			ewarn " - Encryption at rest: accounts that had it enabled are set to Disabled; each"
+			ewarn "   one must select its public key again. Email.encryptAtRest and"
+			ewarn "   Email.encryptOnAppend moved (Encryption.atRestEnable, per-account encryptOnAppend)."
+			ewarn " - Default roles lack the permissions added after 1.0.0. Start the server once"
+			ewarn "   with 'export STALWART_UPDATE_ROLE_PERMISSIONS=true' in /etc/conf.d/stalwart,"
+			ewarn "   then remove that line."
 			break
 		fi
 	done
