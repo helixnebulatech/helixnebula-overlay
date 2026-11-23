@@ -76,9 +76,10 @@ pkg_postinst() {
 		fi
 	done
 	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.1.0; then
+		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.0; then
 			ewarn "Upgrading from ${v}: default roles created by an older version lack the newer"
-			ewarn "permissions (in 1.1.0 the sysPasskey* ones, needed to manage passkeys). Start"
+			ewarn "permissions (1.1.0: sysPasskey*; 1.2.0: sysMailRule*, sysBlockedSender*,"
+			ewarn "sysSafeSender*, sysCalendarSettings*, and sysExchangeGet/Update for admins). Start"
 			ewarn "the server once with 'export STALWART_UPDATE_ROLE_PERMISSIONS=true' in"
 			ewarn "/etc/conf.d/stalwart, then remove that line. It only adds permissions a role"
 			ewarn "has neither enabled nor disabled. See"
@@ -86,6 +87,15 @@ pkg_postinst() {
 			break
 		fi
 	done
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -lt 1.2.0; then
+			ewarn "Stalwart 1.2.0 needs web panel 2.1.1 or later (www-apps/stalwart-webui-bin)."
+			break
+		fi
+	done
+	elog "Since 1.2.0 the binary includes the Microsoft Exchange protocols (EWS, MAPI over HTTP,"
+	elog "ActiveSync, Autodiscover), disabled by default (x:Exchange). Recovery mode listens on"
+	elog "[::]:8080 unless STALWART_RECOVERY_MODE_BIND sets an address (new in 1.2.0)."
 	elog "Stalwart keeps almost all of its configuration in the database."
 	elog "/etc/stalwart/config.json only says where the data store is (RocksDB in"
 	elog "/var/lib/stalwart by default). It is owned by root, so the data store cannot be"

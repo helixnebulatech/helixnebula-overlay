@@ -6,7 +6,7 @@ EAPI=8
 DESCRIPTION="Web administration panel for the Stalwart mail server (prebuilt)"
 HOMEPAGE="https://github.com/stalwartlabs/webui"
 # No signature or attestation on GitHub: the Manifest hash is the one from the GitHub API
-# (sha256 152a63f34bb2f470c32fe9c68f97e395994c761303364b392a2ce419b2f06162, checked 2026-11-08).
+# (sha256 2c650f9c155bdb7b4087c0a55dd94f4a211dc0b160f49611cb5ad80383d1b1b7, checked 2026-11-23).
 # Stalwart reads it from disk (Application.resourceUrl = file://...): it never downloads it itself.
 SRC_URI="https://github.com/stalwartlabs/webui/releases/download/v${PV}/webui.zip -> ${P}.zip"
 S="${WORKDIR}"
