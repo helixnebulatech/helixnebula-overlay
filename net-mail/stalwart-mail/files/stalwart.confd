@@ -5,3 +5,12 @@
 
 # Extra arguments for the stalwart binary.
 #STALWART_OPTS=""
+
+# supervise-daemon restarts Stalwart if it crashes: it waits respawn_delay seconds and gives
+# up after more than respawn_max crashes within respawn_period seconds.
+#respawn_delay=5
+#respawn_max=5
+#respawn_period=60
+
+# How long "stop" waits for a clean shutdown before killing the process.
+#retry="SIGTERM/30/SIGKILL/5"

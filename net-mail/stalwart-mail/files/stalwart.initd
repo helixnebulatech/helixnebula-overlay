@@ -6,12 +6,18 @@ name="Stalwart"
 description="Stalwart mail and collaboration server"
 
 : "${STALWART_CONFIG:=/etc/stalwart/config.json}"
+# Restart Stalwart if it crashes, but give up after more than respawn_max crashes within
+# respawn_period (e.g. a broken configuration). Can be set in /etc/conf.d/stalwart.
+: "${respawn_delay:=5}"
+: "${respawn_max:=5}"
+: "${respawn_period:=60}"
+# Give Stalwart time to shut down cleanly (flush the data store) before killing it.
+: "${retry:=SIGTERM/30/SIGKILL/5}"
 
+supervisor="supervise-daemon"
 command="/usr/bin/stalwart"
 command_args="--config ${STALWART_CONFIG} ${STALWART_OPTS}"
 command_user="stalwart-mail:stalwart-mail"
-command_background="yes"
-pidfile="/run/${RC_SVCNAME}.pid"
 extra_started_commands="reload"
 # Runs as stalwart-mail; it only needs to bind ports below 1024 (25, 465, 587, 993, 443...).
 capabilities="^cap_net_bind_service"
@@ -38,6 +44,6 @@ start_pre() {
 # SIGHUP reloads the TLS certificates and settings on this node (Stalwart 1.2.2 and later).
 reload() {
 	ebegin "Reloading ${name}"
-	start-stop-daemon --signal HUP --pidfile "${pidfile}"
+	supervise-daemon "${RC_SVCNAME}" --signal HUP
 	eend $?
 }

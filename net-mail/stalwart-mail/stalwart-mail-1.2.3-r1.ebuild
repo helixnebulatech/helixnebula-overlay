@@ -1046,6 +1046,14 @@ pkg_postinst() {
 			break
 		fi
 	done
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -lt 1.2.3-r1; then
+			elog "The init script now runs Stalwart under supervise-daemon, which restarts it if it"
+			elog "crashes (see /etc/conf.d/stalwart). Restart the service once to switch to it:"
+			elog "  rc-service stalwart restart"
+			break
+		fi
+	done
 	if use exchange; then
 		elog "USE=exchange builds in the Microsoft Exchange protocols (EWS, MAPI over HTTP,"
 		elog "ActiveSync, Autodiscover), disabled by default (x:Exchange)."
