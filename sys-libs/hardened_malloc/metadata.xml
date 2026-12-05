@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="person">
+	<maintainer type="project">
 		<email>gentoo.vcm40p@helixnebula.tech</email>
 		<name>HelixNebula</name>
 	</maintainer>
 	<use>
-		<flag name="cxx">Replace C++ new/delete and check the size passed to sized delete (upstream CONFIG_CXX_ALLOCATOR). Makes the library depend on the C++ runtime.</flag>	</use>
+		<flag name="cxx">Replace C++ new/delete and check the size passed to sized delete (upstream CONFIG_CXX_ALLOCATOR). Makes the library depend on the C++ runtime.</flag>
+	</use>
 	<upstream>
 		<bugs-to>https://github.com/GrapheneOS/hardened_malloc/issues</bugs-to>
 		<remote-id type="github">GrapheneOS/hardened_malloc</remote-id>
