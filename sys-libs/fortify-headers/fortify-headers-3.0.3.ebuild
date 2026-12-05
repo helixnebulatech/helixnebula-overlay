@@ -5,7 +5,7 @@ EAPI=8
 
 DESCRIPTION="Standalone implementation of _FORTIFY_SOURCE (up to level 3) for musl"
 HOMEPAGE="https://github.com/jvoisin/fortify-headers"
-# Upstream tag 3.0.2 is PGP-signed by Julien Voisin (9FCDEE9E1A381F311EA62A7404D041E8171901CC).
+# Upstream tag 3.0.3 is PGP-signed by Julien Voisin (9FCDEE9E1A381F311EA62A7404D041E8171901CC).
 # The GitHub tarball of this tag was checked to be identical to the signed tree; the Manifest
 # pins its hash. ::gentoo still ships 1.1 from 2019 (bump request: bug #984641).
 SRC_URI="https://github.com/jvoisin/fortify-headers/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"

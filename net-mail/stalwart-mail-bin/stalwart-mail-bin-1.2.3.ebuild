@@ -93,9 +93,29 @@ pkg_postinst() {
 			break
 		fi
 	done
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.2; then
+			ewarn "Upgrading from ${v}: SMTP relay routes that used authUsername and authSecret"
+			ewarn "lose those credentials; enter them again in the new 'auth' setting of the route."
+			ewarn "The spam filter now decodes QR codes: update the rules to 3.0.5 or later"
+			ewarn "(net-mail/stalwart-spam-rules, and spamFilterRulesUrl if it names the file) and"
+			ewarn "run a SpamFilterMaintenance task with maintenanceType set to updateRules."
+			break
+		fi
+	done
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.3; then
+			ewarn "Upgrading from ${v}: archiveDeletedItemsFor is renamed archiveDeletedEmailsFor"
+			ewarn "and applies to email only. Stored settings are kept, but scripts or JSON plans"
+			ewarn "that set the old name must be updated."
+			break
+		fi
+	done
 	elog "Since 1.2.0 the binary includes the Microsoft Exchange protocols (EWS, MAPI over HTTP,"
 	elog "ActiveSync, Autodiscover), disabled by default (x:Exchange). Recovery mode listens on"
 	elog "[::]:8080 unless STALWART_RECOVERY_MODE_BIND sets an address (new in 1.2.0)."
+	elog "Since 1.2.2, 'rc-service stalwart reload' (SIGHUP) reloads the TLS certificates and"
+	elog "settings without a restart, e.g. from an ACME client's deploy hook."
 	elog "Stalwart keeps almost all of its configuration in the database."
 	elog "/etc/stalwart/config.json only says where the data store is (RocksDB in"
 	elog "/var/lib/stalwart by default). It is owned by root, so the data store cannot be"

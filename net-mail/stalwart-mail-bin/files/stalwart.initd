@@ -12,6 +12,7 @@ command_args="--config ${STALWART_CONFIG} ${STALWART_OPTS}"
 command_user="stalwart-mail:stalwart-mail"
 command_background="yes"
 pidfile="/run/${RC_SVCNAME}.pid"
+extra_started_commands="reload"
 # Runs as stalwart-mail; it only needs to bind ports below 1024 (25, 465, 587, 993, 443...).
 capabilities="^cap_net_bind_service"
 umask=0077
@@ -32,4 +33,11 @@ start_pre() {
 	fi
 	checkpath -d -m 0700 -o stalwart-mail:stalwart-mail /var/lib/stalwart
 	checkpath -d -m 0750 -o stalwart-mail:stalwart-mail /var/log/stalwart
+}
+
+# SIGHUP reloads the TLS certificates and settings on this node (Stalwart 1.2.2 and later).
+reload() {
+	ebegin "Reloading ${name}"
+	start-stop-daemon --signal HUP --pidfile "${pidfile}"
+	eend $?
 }
