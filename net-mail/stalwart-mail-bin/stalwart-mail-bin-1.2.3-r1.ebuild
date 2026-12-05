@@ -1,7 +1,7 @@
 # Copyright 2026 helixnebulatech
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 # The release tarball is signed by Stalwart's GitHub Actions release workflow (keyless
 # Sigstore). VERIFY_SIG_METHOD must be set before inheriting verify-sig.
@@ -34,7 +34,7 @@ LICENSE+="
 	|| ( CC0-1.0 MIT-0 )
 "
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
 
 RDEPEND="
@@ -57,60 +57,48 @@ src_install() {
 }
 
 pkg_postinst() {
-	local v
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -lt 1.0; then
-			ewarn "Stalwart 1.0 uses a new database layout: a 0.16.x database is NOT upgraded"
-			ewarn "in place. Stop the service and migrate it first with stalwart-migrate:"
-			ewarn "https://stalw.art/docs/migration/upgrade-0-16/"
-			break
-		fi
-	done
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.0.2; then
-			ewarn "Upgrading from ${v}: encryption at rest was reworked in 1.0.2. Accounts that"
-			ewarn "had it enabled are set to Disabled; each one must select its public key again."
-			ewarn "Email.encryptAtRest and Email.encryptOnAppend moved (Encryption.atRestEnable,"
-			ewarn "per-account encryptOnAppend)."
-			break
-		fi
-	done
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.0; then
-			ewarn "Upgrading from ${v}: default roles created by an older version lack the newer"
-			ewarn "permissions (1.1.0: sysPasskey*; 1.2.0: sysMailRule*, sysBlockedSender*,"
-			ewarn "sysSafeSender*, sysCalendarSettings*, and sysExchangeGet/Update for admins). Start"
-			ewarn "the server once with 'export STALWART_UPDATE_ROLE_PERMISSIONS=true' in"
-			ewarn "/etc/conf.d/stalwart, then remove that line. It only adds permissions a role"
-			ewarn "has neither enabled nor disabled. See"
-			ewarn "https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers"
-			break
-		fi
-	done
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -lt 1.2.0; then
-			ewarn "Stalwart 1.2.0 needs web panel 2.1.1 or later (www-apps/stalwart-webui-bin)."
-			break
-		fi
-	done
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.2; then
-			ewarn "Upgrading from ${v}: SMTP relay routes that used authUsername and authSecret"
-			ewarn "lose those credentials; enter them again in the new 'auth' setting of the route."
-			ewarn "The spam filter now decodes QR codes: update the rules to 3.0.5 or later"
-			ewarn "(net-mail/stalwart-spam-rules, and spamFilterRulesUrl if it names the file) and"
-			ewarn "run a SpamFilterMaintenance task with maintenanceType set to updateRules."
-			break
-		fi
-	done
-	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.3; then
-			ewarn "Upgrading from ${v}: archiveDeletedItemsFor is renamed archiveDeletedEmailsFor"
-			ewarn "and applies to email only. Stored settings are kept, but scripts or JSON plans"
-			ewarn "that set the old name must be updated."
-			break
-		fi
-	done
+	# SLOT 0: REPLACING_VERSIONS holds at most one version, so two ver_replacing calls
+	# test the same version.
+	if ver_replacing -lt 1.0; then
+		ewarn "Stalwart 1.0 uses a new database layout: a 0.16.x database is NOT upgraded"
+		ewarn "in place. Stop the service and migrate it first with stalwart-migrate:"
+		ewarn "https://stalw.art/docs/migration/upgrade-0-16/"
+	fi
+	if ver_replacing -ge 1.0 && ver_replacing -lt 1.0.2; then
+		ewarn "Upgrading from ${REPLACING_VERSIONS}: encryption at rest was reworked in 1.0.2."
+		ewarn "Accounts that had it enabled are set to Disabled; each one must select its public"
+		ewarn "key again. Email.encryptAtRest and Email.encryptOnAppend moved"
+		ewarn "(Encryption.atRestEnable, per-account encryptOnAppend)."
+	fi
+	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.0; then
+		ewarn "Upgrading from ${REPLACING_VERSIONS}: default roles created by an older version"
+		ewarn "lack the newer permissions (1.1.0: sysPasskey*; 1.2.0: sysMailRule*,"
+		ewarn "sysBlockedSender*, sysSafeSender*, sysCalendarSettings*, and"
+		ewarn "sysExchangeGet/Update for admins). Start the server once with"
+		ewarn "'export STALWART_UPDATE_ROLE_PERMISSIONS=true' in /etc/conf.d/stalwart, then remove"
+		ewarn "that line. It only adds permissions a role has neither enabled nor disabled. See"
+		ewarn "https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers"
+	fi
+	if ver_replacing -lt 1.2.0; then
+		ewarn "Stalwart 1.2.0 needs web panel 2.1.1 or later (www-apps/stalwart-webui-bin)."
+	fi
+	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.2; then
+		ewarn "Upgrading from ${REPLACING_VERSIONS}: SMTP relay routes that used authUsername and"
+		ewarn "authSecret lose those credentials; enter them again in the new 'auth' setting of"
+		ewarn "the route. The spam filter now decodes QR codes: update the rules to 3.0.5 or"
+		ewarn "later (net-mail/stalwart-spam-rules, and spamFilterRulesUrl if it names the file)"
+		ewarn "and run a SpamFilterMaintenance task with maintenanceType set to updateRules."
+	fi
+	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.3; then
+		ewarn "Upgrading from ${REPLACING_VERSIONS}: archiveDeletedItemsFor is renamed"
+		ewarn "archiveDeletedEmailsFor and applies to email only. Stored settings are kept, but"
+		ewarn "scripts or JSON plans that set the old name must be updated."
+	fi
+	if ver_replacing -lt 1.2.3-r1; then
+		elog "The init script now runs Stalwart under supervise-daemon, which restarts it if it"
+		elog "crashes (see /etc/conf.d/stalwart). Restart the service once to switch to it:"
+		elog "  rc-service stalwart restart"
+	fi
 	elog "Since 1.2.0 the binary includes the Microsoft Exchange protocols (EWS, MAPI over HTTP,"
 	elog "ActiveSync, Autodiscover), disabled by default (x:Exchange). Recovery mode listens on"
 	elog "[::]:8080 unless STALWART_RECOVERY_MODE_BIND sets an address (new in 1.2.0)."
