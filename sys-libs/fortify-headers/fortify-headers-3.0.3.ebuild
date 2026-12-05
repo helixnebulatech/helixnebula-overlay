@@ -1,7 +1,7 @@
 # Copyright 2026 helixnebulatech
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 DESCRIPTION="Standalone implementation of fortify source"
 HOMEPAGE="https://github.com/jvoisin/fortify-headers"
