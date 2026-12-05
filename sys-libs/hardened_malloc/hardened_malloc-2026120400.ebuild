@@ -13,31 +13,25 @@ SRC_URI="https://github.com/GrapheneOS/hardened_malloc/archive/refs/tags/${PV}.t
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+cxx llvm-libunwind test"
+IUSE="+cxx test"
 # The test suite checks sized delete, which needs the C++ allocator.
 REQUIRED_USE="test? ( cxx )"
 RESTRICT="!test? ( test )"
 
-# With USE=cxx every program loading the library needs the C++ runtime.
-# libc++abi does not depend on libunwind, so list it explicitly.
-RDEPEND="
-	cxx? (
-		llvm-libunwind? (
-			llvm-runtimes/libcxx
-			llvm-runtimes/libcxxabi
-			llvm-runtimes/libunwind
-		)
-		!llvm-libunwind? ( sys-devel/gcc:*[cxx] )
-	)
-"
 BDEPEND="test? ( ${PYTHON_DEPS} )"
 
 pkg_setup() {
 	use test && python-any-r1_pkg_setup
 }
 
+src_prepare() {
+	default
+	# Respect the user's optimisation flags, keep upstream's hardening flags.
+	sed -i -e 's/-pipe -O3 -flto //' Makefile || die
+}
+
 hm_make() {
-	# CFLAGS/LDFLAGS are taken from the environment so the Makefile appends its own.
+	# CFLAGS/LDFLAGS come from the environment so the Makefile keeps its own.
 	emake \
 		CC="$(tc-getCC)" \
 		CXX="$(tc-getCC)" \

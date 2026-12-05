@@ -6,9 +6,7 @@
 		<name>HelixNebula</name>
 	</maintainer>
 	<use>
-		<flag name="cxx">Replace C++ new/delete and check the size passed to sized delete (upstream CONFIG_CXX_ALLOCATOR). Makes the library depend on the C++ runtime.</flag>
-		<flag name="llvm-libunwind">With USE=cxx, depend on LLVM's C++ runtime instead of libstdc++</flag>
-	</use>
+		<flag name="cxx">Replace C++ new/delete and check the size passed to sized delete (upstream CONFIG_CXX_ALLOCATOR). Makes the library depend on the C++ runtime.</flag>	</use>
 	<upstream>
 		<bugs-to>https://github.com/GrapheneOS/hardened_malloc/issues</bugs-to>
 		<remote-id type="github">GrapheneOS/hardened_malloc</remote-id>
