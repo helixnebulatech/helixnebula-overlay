@@ -1,0 +1,164 @@
+Stalwart builds rxing 0.9.4 from its fork (branch finder-candidate-cap-0.9.4), which is the
+crates.io release (commit 3bfc219f) plus this single commit. Applied here to the crates.io
+crate instead of fetching the fork, whose GitHub tarball is 253 MB of test images.
+Upstream commit: https://github.com/stalwartlabs/rxing/commit/5199da7b82b4c7d58b5ff809184369e2e858fbc4
+
+diff --git a/src/multi/qrcode/detector/multi_finder_pattern_finder.rs b/src/multi/qrcode/detector/multi_finder_pattern_finder.rs
+index 3b1f622b..f51e8246 100644
+--- a/src/multi/qrcode/detector/multi_finder_pattern_finder.rs
++++ b/src/multi/qrcode/detector/multi_finder_pattern_finder.rs
+@@ -89,6 +89,10 @@ impl<'a> MultiFinderPatternFinder<'_> {
+                 possibleCenters.push(*fp);
+             }
+         }
++        if possibleCenters.len() > FinderPatternFinder::MAX_SELECTABLE_CENTERS {
++            possibleCenters.sort_by_key(|fp| std::cmp::Reverse(fp.getCount()));
++            possibleCenters.truncate(FinderPatternFinder::MAX_SELECTABLE_CENTERS);
++        }
+         let size = possibleCenters.len();
+ 
+         if size < 3 {
+diff --git a/src/qrcode/cpp_port/detector.rs b/src/qrcode/cpp_port/detector.rs
+index ed618e96..e6fb8078 100644
+--- a/src/qrcode/cpp_port/detector.rs
++++ b/src/qrcode/cpp_port/detector.rs
+@@ -176,7 +176,10 @@ fn spiral(radius: i32) -> impl Iterator<Item = (i32, i32)> {
+ pub fn GenerateFinderPatternSets(patterns: &mut FinderPatterns) -> FinderPatternSets {
+     patterns.sort_by_key(|b| std::cmp::Reverse(b.size)); // descending: larger patterns first (less likely to be noise)
+ 
+-    let mut sets: Vec<(f64, FinderPatternSet)> = Vec::new();
++    const MAX_FINDER_PATTERN_SETS: usize = 256;
++
++    let mut sets: Vec<(f64, FinderPatternSet)> = Vec::with_capacity(2 * MAX_FINDER_PATTERN_SETS);
++    let mut score_limit = f64::INFINITY;
+     let squaredDistance = |a: ConcentricPattern, b: ConcentricPattern| {
+         // The scaling of the distance by the b/a size ratio is a very coarse compensation for the shortening effect of
+         // the camera projection on slanted symbols. The fact that the size of the finder pattern is proportional to the
+@@ -301,12 +304,16 @@ pub fn GenerateFinderPatternSets(patterns: &mut FinderPatterns) -> FinderPattern
+                     continue;
+                 }
+ 
++                // first order approximation of plausibility (lower = more plausible)
++                let score = distAB + distBC + (distAB - distBC).abs();
++                if score >= score_limit {
++                    continue;
++                }
++
+                 if ConcentricPattern::cross(*c - *b, *a - *b) < 0.0 {
+                     std::mem::swap(&mut a, &mut c);
+                 }
+ 
+-                // first order approximation of plausibility (lower = more plausible)
+-                let score = distAB + distBC + (distAB - distBC).abs();
+                 sets.push((
+                     score,
+                     FinderPatternSet {
+@@ -315,12 +322,21 @@ pub fn GenerateFinderPatternSets(patterns: &mut FinderPatterns) -> FinderPattern
+                         tr: *c,
+                     },
+                 ));
++
++                if sets.len() == 2 * MAX_FINDER_PATTERN_SETS {
++                    sets.select_nth_unstable_by(MAX_FINDER_PATTERN_SETS - 1, |a, b| {
++                        a.0.total_cmp(&b.0)
++                    });
++                    sets.truncate(MAX_FINDER_PATTERN_SETS);
++                    score_limit = sets[MAX_FINDER_PATTERN_SETS - 1].0;
++                }
+             }
+         }
+     }
+ 
+     // ascending score: most plausible sets first
+     sets.sort_by(|a, b| a.0.total_cmp(&b.0));
++    sets.truncate(MAX_FINDER_PATTERN_SETS);
+ 
+     sets.into_iter().map(|(_, s)| s).collect()
+ }
+diff --git a/src/qrcode/detector/finder_pattern_finder.rs b/src/qrcode/detector/finder_pattern_finder.rs
+index ade8bd13..c1f9f390 100755
+--- a/src/qrcode/detector/finder_pattern_finder.rs
++++ b/src/qrcode/detector/finder_pattern_finder.rs
+@@ -44,6 +44,7 @@ impl<'a> FinderPatternFinder<'_> {
+     pub const CENTER_QUORUM: usize = 2;
+     pub const MIN_SKIP: u32 = 3; // 1 pixel/module times 3 modules/center
+     pub const MAX_MODULES: u32 = 97; // support up to version 20 for mobile clients
++    pub const MAX_SELECTABLE_CENTERS: usize = 64;
+ 
+     /**
+      * <p>Creates a finder that will search the image for three finder patterns.</p>
+@@ -693,6 +694,12 @@ impl<'a> FinderPatternFinder<'_> {
+         self.possibleCenters
+             .retain(|fp| fp.getCount() >= Self::CENTER_QUORUM);
+ 
++        if self.possibleCenters.len() > Self::MAX_SELECTABLE_CENTERS {
++            self.possibleCenters
++                .sort_by_key(|fp| std::cmp::Reverse(fp.getCount()));
++            self.possibleCenters.truncate(Self::MAX_SELECTABLE_CENTERS);
++        }
++
+         self.possibleCenters.sort_unstable_by(|x, y| {
+             x.getEstimatedModuleSize()
+                 .partial_cmp(&y.getEstimatedModuleSize())
+diff --git a/tests/finder_pattern_flood.rs b/tests/finder_pattern_flood.rs
+new file mode 100644
+index 00000000..89f698ac
+--- /dev/null
++++ b/tests/finder_pattern_flood.rs
+@@ -0,0 +1,56 @@
++#![cfg(all(feature = "decoders", feature = "qrcode"))]
++
++use std::{
++    sync::mpsc,
++    thread,
++    time::{Duration, Instant},
++};
++
++use rxing::{BarcodeFormat, DecodeHintValue, DecodeHints};
++
++const SIZE: u32 = 1000;
++
++fn finder_pattern_tiling(module: u32, period: u32) -> Vec<u8> {
++    let mut pixels = vec![255u8; (SIZE * SIZE) as usize];
++    for (index, pixel) in pixels.iter_mut().enumerate() {
++        let (x, y) = (index as u32 % SIZE, index as u32 / SIZE);
++        let (cx, cy) = ((x / module) % period, (y / module) % period);
++        if cx < 7 && cy < 7 {
++            let ring = cx == 0 || cx == 6 || cy == 0 || cy == 6;
++            let core = (2..=4).contains(&cx) && (2..=4).contains(&cy);
++            if ring || core {
++                *pixel = 0;
++            }
++        }
++    }
++    pixels
++}
++
++// An image tiled with thousands of finder patterns must be rejected quickly instead of trying every candidate triple
++#[test]
++fn finder_pattern_flood() {
++    let (tx, rx) = mpsc::channel();
++    thread::spawn(move || {
++        let started = Instant::now();
++        for (module, period) in [(2, 8), (2, 10), (3, 8), (3, 10), (4, 8)] {
++            let pixels = finder_pattern_tiling(module, period);
++            let mut hints = DecodeHints::default()
++                .with(DecodeHintValue::TryHarder(true))
++                .with(DecodeHintValue::AlsoInverted(true));
++            let result = rxing::helpers::detect_in_luma_slice_with_hints(
++                &pixels,
++                SIZE,
++                SIZE,
++                Some(BarcodeFormat::QR_CODE),
++                &mut hints,
++            );
++            assert!(result.is_err(), "{module}x{period}: {result:?}");
++        }
++        let _ = tx.send(started.elapsed());
++    });
++
++    match rx.recv_timeout(Duration::from_secs(10)) {
++        Ok(elapsed) => println!("finder pattern flood decoded in {elapsed:?}"),
++        Err(_) => panic!("finder pattern flood: decode timed out"),
++    }
++}

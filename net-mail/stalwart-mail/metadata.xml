@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gentoo.vcm40p@helixnebula.tech</email>
+		<name>HelixNebula</name>
+	</maintainer>
+	<use>
+		<flag name="azure">Azure Blob Storage as a blob store</flag>
+		<flag name="enterprise">Build in the features under the proprietary Stalwart Enterprise License (SELv2); they stay inactive without a license key</flag>
+		<flag name="exchange">Microsoft Exchange protocols (EWS, MAPI over HTTP, ActiveSync, Autodiscover), disabled by default at runtime</flag>
+		<flag name="jemalloc">Use jemalloc as the global allocator, as upstream does; without it Rust uses the libc malloc</flag>
+		<flag name="kafka">Apache Kafka as the cluster coordinator (bundled librdkafka)</flag>
+		<flag name="keep">Stalwart Keep, the in-memory store and cluster coordinator</flag>
+		<flag name="mysql">MySQL or MariaDB as a data store and directory</flag>
+		<flag name="nats">NATS as the cluster coordinator</flag>
+		<flag name="postgres">PostgreSQL as a data store and directory</flag>
+		<flag name="redis">Redis as an in-memory store and cluster coordinator</flag>
+		<flag name="rocksdb">RocksDB as the local data store (the default store)</flag>
+		<flag name="s3">S3-compatible object storage as a blob store</flag>
+		<flag name="sqlite">SQLite (bundled) as a data store and directory</flag>
+		<flag name="zenoh">Eclipse Zenoh as the cluster coordinator</flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/stalwartlabs/stalwart/issues</bugs-to>
+		<changelog>https://github.com/stalwartlabs/stalwart/blob/main/CHANGELOG.md</changelog>
+		<remote-id type="github">stalwartlabs/stalwart</remote-id>
+	</upstream>
+</pkgmetadata>

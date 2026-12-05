@@ -2,9 +2,14 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>249811984+helixnebulatech@users.noreply.github.com</email>
-		<name>helixnebulatech</name>
+		<email>gentoo.vcm40p@helixnebula.tech</email>
+		<name>HelixNebula</name>
 	</maintainer>
+	<longdescription>
+		Header-only _FORTIFY_SOURCE implementation (up to level 3) used by musl-based
+		distributions such as Alpine and Chimera Linux. It is only useful on musl:
+		glibc ships its own _FORTIFY_SOURCE support.
+	</longdescription>
 	<upstream>
 		<remote-id type="github">jvoisin/fortify-headers</remote-id>
 	</upstream>

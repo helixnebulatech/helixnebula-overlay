@@ -1,0 +1,42 @@
+Make jemalloc an optional feature, still enabled by default, so upstream builds do not change.
+Built without it (USE=-jemalloc), Rust uses the libc malloc. The optional dependency stays in
+Cargo.lock, so the lock file does not change. jemalloc is declared twice (musl/other targets,
+and glibc with unprefixed malloc): both become optional.
+
+--- a/crates/main/Cargo.toml
++++ b/crates/main/Cargo.toml
+@@ -43,15 +43,16 @@
+ libc = "0.2.191"
+ 
+ [target.'cfg(not(any(target_env = "msvc", target_os = "freebsd")))'.dependencies]
+-tikv-jemallocator = "0.7"
++tikv-jemallocator = { version = "0.7", optional = true }
+ 
+ [target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+-tikv-jemallocator = { version = "0.7", features = ["unprefixed_malloc_on_supported_platforms"] }
++tikv-jemallocator = { version = "0.7", features = ["unprefixed_malloc_on_supported_platforms"], optional = true }
+ 
+ [features]
+ #default = ["sqlite", "postgres", "mysql", "rocks", "s3", "redis", "azure", "nats", "enterprise", "zenoh", "kafka"]
+ #default = ["sqlite", "postgres", "mysql", "rocks", "s3", "redis", "azure", "nats", "enterprise"]
+-default = ["rocks", "enterprise", "keep", "exchange"]
++default = ["rocks", "enterprise", "keep", "exchange", "jemalloc"]
++jemalloc = ["dep:tikv-jemallocator"]
+ sqlite = ["store/sqlite", "directory/sqlite"]
+ foundationdb = ["store/foundation-native", "common/foundation"]
+ foundationdb-c = ["store/foundation-c", "common/foundation"]
+--- a/crates/main/src/main.rs
++++ b/crates/main/src/main.rs
+@@ -35,10 +35,10 @@
+ #[cfg(feature = "dev_mode")]
+ pub mod test_data;
+ 
+-#[cfg(not(any(target_env = "msvc", target_os = "freebsd")))]
++#[cfg(all(feature = "jemalloc", not(any(target_env = "msvc", target_os = "freebsd"))))]
+ use tikv_jemallocator::Jemalloc;
+ 
+-#[cfg(not(any(target_env = "msvc", target_os = "freebsd")))]
++#[cfg(all(feature = "jemalloc", not(any(target_env = "msvc", target_os = "freebsd"))))]
+ #[global_allocator]
+ static GLOBAL: Jemalloc = Jemalloc;
+ 

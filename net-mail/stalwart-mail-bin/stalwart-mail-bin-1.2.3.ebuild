@@ -12,7 +12,7 @@ VERIFY_SIG_CERT_OIDC_ISSUER="https://token.actions.githubusercontent.com"
 inherit verify-sig
 
 MY_A="stalwart-x86_64-unknown-linux-musl.tar.gz"
-DESCRIPTION="Stalwart mail and collaboration server (official static musl binary)"
+DESCRIPTION="Stalwart mail and collaboration server (official static binary)"
 HOMEPAGE="https://stalw.art/ https://github.com/stalwartlabs/stalwart"
 SRC_URI="
 	https://github.com/stalwartlabs/stalwart/releases/download/v${PV}/${MY_A} -> ${P}.tar.gz

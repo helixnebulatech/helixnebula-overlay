@@ -2,12 +2,13 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>249811984+helixnebulatech@users.noreply.github.com</email>
-		<name>helixnebulatech</name>
+		<email>gentoo.vcm40p@helixnebula.tech</email>
+		<name>HelixNebula</name>
 	</maintainer>
 	<longdescription>
-		Prebuilt static musl binary of Stalwart, as published by upstream, verified
-		against its keyless Sigstore signature from Stalwart's GitHub release workflow.
+		Prebuilt static binary of Stalwart, as published by upstream, verified against
+		its keyless Sigstore signature from Stalwart's GitHub release workflow. It is
+		built for musl and statically linked, so it runs on glibc and musl systems alike.
 		Alternative to net-mail/stalwart-mail, which builds from source.
 	</longdescription>
 	<upstream>
