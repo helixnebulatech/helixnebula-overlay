@@ -28,6 +28,9 @@ src_prepare() {
 	default
 	# Respect the user's optimisation flags, keep upstream's hardening flags.
 	sed -i -e 's/-pipe -O3 -flto //' Makefile || die
+	if grep -qE -- '-O3|-flto' Makefile; then
+		die "Makefile still sets -O3/-flto, update the sed"
+	fi
 }
 
 hm_make() {
