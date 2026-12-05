@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{13..15} )
 inherit python-any-r1 toolchain-funcs
 
 DESCRIPTION="Hardened memory allocator from GrapheneOS"
