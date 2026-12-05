@@ -5,7 +5,14 @@
 		<email>gentoo.vcm40p@helixnebula.tech</email>
 		<name>HelixNebula</name>
 	</maintainer>
+	<longdescription>
+		Prebuilt web administration panel for the Stalwart mail server, pinned to one
+		version and installed under /usr/share/stalwart, so that Stalwart can serve it from
+		disk (Application.resourceUrl = file://...) instead of downloading it.
+	</longdescription>
 	<upstream>
+		<bugs-to>https://github.com/stalwartlabs/stalwart/issues</bugs-to>
+		<changelog>https://github.com/stalwartlabs/webui/blob/main/CHANGELOG.md</changelog>
 		<remote-id type="github">stalwartlabs/webui</remote-id>
 	</upstream>
 </pkgmetadata>

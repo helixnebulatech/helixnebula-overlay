@@ -12,6 +12,9 @@
 		Alternative to net-mail/stalwart-mail, which builds from source.
 	</longdescription>
 	<upstream>
+		<doc>https://stalw.art/docs/</doc>
+		<bugs-to>https://github.com/stalwartlabs/stalwart/issues</bugs-to>
+		<changelog>https://github.com/stalwartlabs/stalwart/blob/main/CHANGELOG.md</changelog>
 		<remote-id type="github">stalwartlabs/stalwart</remote-id>
 	</upstream>
 </pkgmetadata>

@@ -11,6 +11,7 @@
 		glibc ships its own _FORTIFY_SOURCE support.
 	</longdescription>
 	<upstream>
+		<bugs-to>https://github.com/jvoisin/fortify-headers/issues</bugs-to>
 		<remote-id type="github">jvoisin/fortify-headers</remote-id>
 	</upstream>
 </pkgmetadata>

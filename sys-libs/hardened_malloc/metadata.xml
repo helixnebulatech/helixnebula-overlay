@@ -5,8 +5,14 @@
 		<email>gentoo.vcm40p@helixnebula.tech</email>
 		<name>HelixNebula</name>
 	</maintainer>
+	<longdescription>
+		GrapheneOS's security-focused general purpose memory allocator, with out-of-line
+		metadata, guard pages, randomisation and use-after-free detection. It is not used
+		automatically: link it into programs or load it with LD_PRELOAD. Both the default
+		and the light variant (libhardened_malloc-light.so) are installed.
+	</longdescription>
 	<use>
-		<flag name="cxx">Replace C++ new/delete and check the size passed to sized delete (upstream CONFIG_CXX_ALLOCATOR). Makes the library depend on the C++ runtime.</flag>
+		<flag name="cxx">Replace C++ new/delete and check sized delete (CONFIG_CXX_ALLOCATOR); links the C++ runtime</flag>
 	</use>
 	<upstream>
 		<bugs-to>https://github.com/GrapheneOS/hardened_malloc/issues</bugs-to>

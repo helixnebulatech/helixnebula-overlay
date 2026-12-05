@@ -5,6 +5,12 @@
 		<email>gentoo.vcm40p@helixnebula.tech</email>
 		<name>HelixNebula</name>
 	</maintainer>
+	<longdescription>
+		Stalwart mail and collaboration server (JMAP, IMAP, POP3, SMTP, CalDAV, CardDAV,
+		WebDAV) built from source, with USE flags for its data stores, blob stores and
+		cluster coordinators. It overrides the older net-mail/stalwart-mail in ::gentoo.
+		Alternative to net-mail/stalwart-mail-bin, the official static binary.
+	</longdescription>
 	<use>
 		<flag name="azure">Azure Blob Storage as a blob store</flag>
 		<flag name="enterprise">Build in the features under the proprietary Stalwart Enterprise License (SELv2); they stay inactive without a license key</flag>
@@ -22,6 +28,7 @@
 		<flag name="zenoh">Eclipse Zenoh as the cluster coordinator</flag>
 	</use>
 	<upstream>
+		<doc>https://stalw.art/docs/</doc>
 		<bugs-to>https://github.com/stalwartlabs/stalwart/issues</bugs-to>
 		<changelog>https://github.com/stalwartlabs/stalwart/blob/main/CHANGELOG.md</changelog>
 		<remote-id type="github">stalwartlabs/stalwart</remote-id>

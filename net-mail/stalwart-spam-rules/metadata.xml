@@ -5,7 +5,14 @@
 		<email>gentoo.vcm40p@helixnebula.tech</email>
 		<name>HelixNebula</name>
 	</maintainer>
+	<longdescription>
+		Stalwart's spam filter rules, generated from the upstream sources with upstream's
+		own script and installed under /usr/share/stalwart, so that Stalwart can load them
+		from disk (SpamSettings.spamFilterRulesUrl = file://...) instead of downloading them.
+	</longdescription>
 	<upstream>
+		<bugs-to>https://github.com/stalwartlabs/spam-filter/issues</bugs-to>
+		<changelog>https://github.com/stalwartlabs/spam-filter/blob/main/CHANGELOG.md</changelog>
 		<remote-id type="github">stalwartlabs/spam-filter</remote-id>
 	</upstream>
 </pkgmetadata>
