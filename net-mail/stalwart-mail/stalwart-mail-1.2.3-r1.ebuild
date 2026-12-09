@@ -911,6 +911,15 @@ redirect_fork() {
 }
 
 src_prepare() {
+	# Upstream builds glibc x86_64 for x86-64-v2, overriding the user's RUSTFLAGS (and
+	# librocksdb-sys passes target-cpu on to the C++ compiler as -march). Keep [env].
+	# Without it the build targets baseline x86-64 and RocksDB computes CRC32C in software;
+	# users who want it set RUSTFLAGS="-C target-cpu=..." themselves (see pkg_postinst).
+	sed -i -e '/^\[target\..*x86_64/,/^rustflags/d' .cargo/config.toml || die
+	if grep -q 'target-cpu' .cargo/config.toml; then
+		die ".cargo/config.toml still sets target-cpu, update the sed"
+	fi
+
 	# Stalwart takes hickory-*, librocksdb-sys and rxing from its forks through
 	# [patch.crates-io]. The eclass's GIT_CRATES is a [patch] too, and cargo does not patch a
 	# patch, so it would try to fetch the forks. Point those entries at local copies instead.
@@ -1054,6 +1063,10 @@ pkg_postinst() {
 			break
 		fi
 	done
+	elog "Stalwart is built for the CPU set in your flags (baseline x86-64 by default)."
+	elog "For RocksDB's hardware CRC32C and other CPU optimisations, set e.g."
+	elog "RUSTFLAGS=\"-C target-cpu=x86-64-v2\" (or native) with a matching -march for"
+	elog "this package in /etc/portage/package.env, then rebuild it."
 	if use exchange; then
 		elog "USE=exchange builds in the Microsoft Exchange protocols (EWS, MAPI over HTTP,"
 		elog "ActiveSync, Autodiscover), disabled by default (x:Exchange)."
