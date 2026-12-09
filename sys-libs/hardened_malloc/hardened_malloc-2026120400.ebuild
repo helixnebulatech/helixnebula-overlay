@@ -13,15 +13,12 @@ SRC_URI="https://github.com/GrapheneOS/hardened_malloc/archive/refs/tags/${PV}.t
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+cxx test"
-# The test suite checks sized delete, which needs the C++ allocator.
-REQUIRED_USE="test? ( cxx )"
+IUSE="test"
 RESTRICT="!test? ( test )"
 
 BDEPEND="test? ( ${PYTHON_DEPS} )"
 
 pkg_setup() {
-	[[ ${MERGE_TYPE} == binary ]] && return
 	use test && python-any-r1_pkg_setup
 }
 
@@ -53,7 +50,6 @@ hm_make() {
 		CXX="$(tc-getCXX)" \
 		CONFIG_NATIVE=false \
 		CONFIG_WERROR=false \
-		CONFIG_CXX_ALLOCATOR=$(usex cxx true false) \
 		"$@"
 }
 

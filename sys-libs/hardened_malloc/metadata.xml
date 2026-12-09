@@ -11,9 +11,6 @@
 		automatically: link it into programs or load it with LD_PRELOAD. Both the default
 		and the light variant (libhardened_malloc-light.so) are installed.
 	</longdescription>
-	<use>
-		<flag name="cxx">Replace C++ new/delete and check sized delete (CONFIG_CXX_ALLOCATOR); links the C++ runtime</flag>
-	</use>
 	<upstream>
 		<bugs-to>https://github.com/GrapheneOS/hardened_malloc/issues</bugs-to>
 		<remote-id type="github">GrapheneOS/hardened_malloc</remote-id>
