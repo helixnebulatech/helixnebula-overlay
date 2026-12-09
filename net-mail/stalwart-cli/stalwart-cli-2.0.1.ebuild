@@ -1,0 +1,419 @@
+# Copyright 2026 helixnebulatech
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+# Source of the v2.0.1 tag (commit d499065a), the commit named in the GitHub build provenance
+# attestations of the official release binaries. CRATES lists every registry crate of its
+# Cargo.lock; the cargo eclass checks each .crate against it.
+MY_COMMIT="d499065a1e71bbfcddca0dc73a4ccda5aa0e9916"
+
+CRATES="
+	adler2@2.0.1
+	ahash@0.8.12
+	aho-corasick@1.1.5
+	allocator-api2@0.2.21
+	anstream@1.0.0
+	anstyle-parse@1.0.0
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anstyle@1.0.14
+	anyhow@1.0.104
+	approx@0.5.1
+	ar_archive_writer@0.5.5
+	atomic-waker@1.1.2
+	atomic@0.6.1
+	autocfg@1.5.1
+	aws-lc-rs@1.19.0
+	aws-lc-sys@0.47.0
+	base64@0.22.1
+	base64@0.23.1
+	bit-set@0.5.3
+	bit-vec@0.6.3
+	bitflags@1.3.2
+	bitflags@2.13.2
+	block-buffer@0.10.4
+	block-buffer@0.12.1
+	bumpalo@3.20.4
+	by_address@1.2.1
+	bytemuck@1.25.2
+	bytes@1.12.1
+	castaway@0.2.4
+	cc@1.11.2
+	cfg-if@1.0.5
+	cfg_aliases@0.2.2
+	chacha20@0.10.2
+	clap@4.6.7
+	clap_builder@4.6.7
+	clap_derive@4.6.7
+	clap_lex@1.1.1
+	cmake@0.1.58
+	cmov@0.5.4
+	colorchoice@1.0.5
+	combine@4.6.9
+	compact_str@0.9.1
+	const-oid@0.10.3
+	convert_case@0.10.0
+	core-foundation-sys@0.8.7
+	core-foundation@0.10.1
+	cpufeatures@0.2.17
+	cpufeatures@0.3.1
+	crc32fast@1.5.5
+	critical-section@1.2.0
+	crossterm@0.29.0
+	crossterm_winapi@0.9.1
+	crypto-common@0.1.7
+	crypto-common@0.2.2
+	csscolorparser@0.6.2
+	ctutils@0.4.8
+	darling@0.20.11
+	darling@0.24.1
+	darling_core@0.20.11
+	darling_core@0.24.1
+	darling_macro@0.20.11
+	darling_macro@0.24.1
+	deltae@0.3.2
+	deranged@0.5.9
+	derive_builder@0.20.2
+	derive_builder_core@0.20.2
+	derive_builder_macro@0.20.2
+	derive_more-impl@2.1.1
+	derive_more@2.1.1
+	digest@0.10.7
+	digest@0.11.3
+	dirs-sys@0.5.0
+	dirs@7.0.0
+	displaydoc@0.2.7
+	document-features@0.2.12
+	dunce@1.0.5
+	either@1.19.0
+	encodify@1.0.2
+	equivalent@1.0.3
+	errno@0.3.15
+	euclid@0.22.14
+	fancy-regex@0.11.0
+	filedescriptor@0.8.3
+	find-msvc-tools@0.1.15
+	finl_unicode@1.5.1
+	fixedbitset@0.4.2
+	flate2@1.1.11
+	fnv@1.0.7
+	foldhash@0.2.0
+	font8x8@0.3.1
+	form_urlencoded@1.2.2
+	fs_extra@1.3.0
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-io@0.3.34
+	futures-sink@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.3.4
+	getrandom@0.4.3
+	hashbrown@0.17.1
+	hashify@0.3.2
+	heck@0.5.0
+	hermit-abi@0.5.3
+	hex@0.4.3
+	hmac@0.13.0
+	http-body-util@0.1.5
+	http-body@1.1.0
+	http@1.5.0
+	httparse@1.10.1
+	hybrid-array@0.4.15
+	hyper-rustls@0.27.10
+	hyper-util@0.1.21
+	hyper@1.12.0
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	ident_case@1.0.1
+	idna@1.1.0
+	idna_adapter@1.2.2
+	indexmap@2.14.2
+	indoc@2.0.8
+	instability@0.3.14
+	ipnet@2.12.2
+	is-terminal@0.4.17
+	is_terminal_polyfill@1.70.2
+	itertools@0.14.0
+	itertools@0.15.0
+	itoa@1.0.19
+	jni-macros@0.22.4
+	jni-sys-macros@0.4.1
+	jni-sys@0.4.1
+	jni@0.22.4
+	jobserver@0.1.35
+	js-sys@0.3.107
+	kasuari@0.4.13
+	lab@0.11.0
+	lazy_static@1.5.1
+	libc@0.2.191
+	libm@0.2.16
+	libredox@0.1.25
+	line-clipping@0.3.8
+	linux-raw-sys@0.12.1
+	litemap@0.8.3
+	litrs@1.0.1
+	lock_api@0.4.14
+	log@0.4.35
+	lru-slab@0.1.3
+	lru@0.18.5
+	mac_address@1.2.1
+	malevich@1.25.0
+	memchr@2.8.3
+	memmem@0.1.1
+	memoffset@0.9.1
+	minimal-lexical@0.2.1
+	miniz_oxide@0.9.1
+	mio@1.2.5
+	nix@0.29.0
+	nix@0.31.3
+	nom@7.1.3
+	num-conv@0.2.2
+	num-derive@0.4.2
+	num-traits@0.2.19
+	num_threads@0.1.8
+	object@0.39.1
+	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	openssl-probe@0.2.2
+	option-ext@0.2.0
+	ordered-float@4.6.0
+	palette@0.7.7
+	palette_derive@0.7.7
+	palette_math@0.7.7
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	percent-encoding@2.3.2
+	pest@2.9.6
+	pest_derive@2.9.6
+	pest_generator@2.9.6
+	pest_meta@2.9.6
+	pest_stack_guard@1.0.1
+	phf@0.11.3
+	phf_codegen@0.11.3
+	phf_generator@0.11.3
+	phf_macros@0.11.3
+	phf_shared@0.11.3
+	pin-project-lite@0.2.17
+	pkg-config@0.3.34
+	portable-atomic@1.15.0
+	potential_utf@0.1.6
+	powerfmt@0.2.1
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.107
+	psm@0.1.32
+	qrcode@0.14.1
+	quinn-proto@0.11.19
+	quinn-udp@0.5.16
+	quinn@0.11.12
+	quote@1.0.47
+	r-efi@5.3.0
+	r-efi@6.0.0
+	rand@0.10.4
+	rand@0.8.8
+	rand_core@0.10.1
+	rand_core@0.6.4
+	rand_pcg@0.10.2
+	ratatui-core@0.1.2
+	ratatui-crossterm@0.1.2
+	ratatui-termina@0.1.0
+	ratatui-termwiz@0.1.2
+	ratatui-widgets@0.3.2
+	ratatui@0.30.2
+	redox_syscall@0.5.18
+	redox_users@0.5.3
+	regex-automata@0.4.18
+	regex-syntax@0.8.11
+	regex@1.13.1
+	reqwest@0.13.5
+	ring@0.17.14
+	rpassword@7.5.5
+	rtoolbox@0.0.6
+	rustc-hash@2.1.3
+	rustc_version@0.4.1
+	rustix@1.1.6
+	rustls-native-certs@0.8.5
+	rustls-pki-types@1.16.0
+	rustls-platform-verifier-android@0.2.0
+	rustls-platform-verifier@0.7.1
+	rustls-webpki@0.103.17
+	rustls@0.23.46
+	rustversion@1.0.23
+	ryu@1.0.23
+	same-file@1.0.6
+	schannel@0.1.30
+	scopeguard@1.2.0
+	security-framework-sys@2.17.0
+	security-framework@3.7.0
+	semver@1.0.28
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.154
+	sha1@0.11.0
+	sha2@0.10.9
+	sha2@0.11.1
+	shlex@2.0.1
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
+	signal-hook@0.3.18
+	simd-adler32@0.3.10
+	simd_cesu8@1.2.0
+	simdutf8@0.1.5
+	siphasher@1.0.4
+	slab@0.4.12
+	smallvec@1.16.5
+	socket2@0.6.5
+	stable_deref_trait@1.2.1
+	stacker@0.1.25
+	static_assertions@1.1.0
+	strsim@0.11.1
+	strum@0.28.0
+	strum_macros@0.28.0
+	subtle@2.6.1
+	syn@1.0.109
+	syn@2.0.119
+	syn@3.0.10
+	sync_wrapper@1.0.2
+	synstructure@0.14.0
+	termina@0.3.3
+	terminal_size@0.4.4
+	terminfo@0.9.0
+	termios@0.3.3
+	termwiz@0.23.3
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.21
+	thiserror@1.0.69
+	thiserror@2.0.21
+	time-core@0.1.9
+	time@0.3.55
+	tinystr@0.8.5
+	tinyvec@1.13.3
+	tokio-rustls@0.26.6
+	tokio@1.54.1
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_edit@0.25.19+spec-1.1.0
+	toml_parser@1.1.5+spec-1.1.0
+	tower-http@0.6.11
+	tower-layer@0.3.3
+	tower-service@0.3.3
+	tower@0.5.3
+	tracing-core@0.1.36
+	tracing@0.1.44
+	try-lock@0.2.5
+	tui-big-text@0.8.10
+	typenum@1.20.1
+	ucd-trie@0.1.7
+	unicode-ident@1.0.27
+	unicode-segmentation@1.13.3
+	unicode-truncate@2.0.1
+	unicode-width@0.2.3
+	untrusted@0.9.0
+	url@2.5.8
+	utf8_iter@1.1.0
+	utf8parse@0.2.2
+	utf_types@1.0.0
+	uuid@1.29.2
+	version_check@0.9.5
+	vtparse@0.6.2
+	walkdir@2.5.0
+	want@0.3.2
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.4+wasi-0.2.12
+	wasm-bindgen-futures@0.4.80
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	web-sys@0.3.107
+	web-time@1.1.0
+	webpki-root-certs@1.0.12
+	wezterm-bidi@0.2.3
+	wezterm-blob-leases@0.1.1
+	wezterm-color-types@0.3.0
+	wezterm-dynamic-derive@0.1.1
+	wezterm-dynamic@0.2.1
+	wezterm-input-types@0.1.0
+	whichever-macros@0.2.1
+	whichever@0.2.1
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
+	windows-link@0.2.1
+	windows-sys@0.52.0
+	windows-sys@0.61.2
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	winnow@1.0.5
+	wit-bindgen@0.57.1
+	writeable@0.6.4
+	yoke-derive@0.8.4
+	yoke@0.8.4
+	zerocopy-derive@0.8.63
+	zerocopy@0.8.63
+	zerofrom-derive@0.1.8
+	zerofrom@0.1.8
+	zeroize@1.9.1
+	zerotrie@0.2.5
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
+	zlib-rs@0.6.8
+	zmij@1.0.23
+"
+
+# Highest rust-version among the crates (encodify, uuid)
+RUST_MIN_VER="1.89.0"
+inherit cargo
+
+DESCRIPTION="Command line tool and interactive console for the Stalwart mail server"
+HOMEPAGE="https://stalw.art/docs/management/cli/ https://github.com/stalwartlabs/cli"
+SRC_URI="
+	https://github.com/stalwartlabs/cli/archive/${MY_COMMIT}.tar.gz -> ${P}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+S="${WORKDIR}/cli-${MY_COMMIT}"
+
+# Upstream licenses every file under AGPL-3.0-only OR the proprietary Stalwart Enterprise
+# License (SELv2).
+LICENSE="|| ( AGPL-3 Stalwart-SELv2 )"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD CDLA-Permissive-2.0 ISC MIT MPL-2.0
+	Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
+"
+SLOT="0"
+KEYWORDS="~amd64"
+# The tests are in a separate, unpublished repository (cli-tests).
+RESTRICT="test"
+
+src_install() {
+	dobin "$(cargo_target_dir)"/stalwart-cli
+	dodoc CHANGELOG.md README.md
+}
+
+pkg_postinst() {
+	local v
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -lt 2.0; then
+			elog "stalwart-cli 2.0 changed its human-readable output: scripts should use --json."
+			elog "Run with no arguments in a terminal, it opens the interactive console."
+			break
+		fi
+	done
+}

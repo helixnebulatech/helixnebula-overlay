@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gentoo.vcm40p@helixnebula.tech</email>
+		<name>HelixNebula</name>
+	</maintainer>
+	<longdescription>
+		Command line tool and interactive console (TUI) for administering a Stalwart mail
+		server over its JMAP management API. It fetches the server's schema, so one binary
+		works with any compatible server version. Plans (apply) and snapshots make it usable
+		from Ansible, Terraform or CI. It overrides the older net-mail/stalwart-cli in ::gentoo.
+	</longdescription>
+	<upstream>
+		<doc>https://stalw.art/docs/management/cli/</doc>
+		<bugs-to>https://github.com/stalwartlabs/cli/issues</bugs-to>
+		<changelog>https://github.com/stalwartlabs/cli/blob/main/CHANGELOG.md</changelog>
+		<remote-id type="github">stalwartlabs/cli</remote-id>
+	</upstream>
+</pkgmetadata>
