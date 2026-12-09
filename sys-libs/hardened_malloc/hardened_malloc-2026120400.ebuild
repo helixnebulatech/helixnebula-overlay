@@ -21,23 +21,36 @@ RESTRICT="!test? ( test )"
 BDEPEND="test? ( ${PYTHON_DEPS} )"
 
 pkg_setup() {
+	[[ ${MERGE_TYPE} == binary ]] && return
 	use test && python-any-r1_pkg_setup
 }
 
 src_prepare() {
 	default
-	# Respect the user's optimisation flags, keep upstream's hardening flags.
-	sed -i -e 's/-pipe -O3 -flto //' Makefile || die
-	if grep -qE -- '-O3|-flto' Makefile; then
-		die "Makefile still sets -O3/-flto, update the sed"
+	# Respect the user's *FLAGS. Drop upstream's hardening flags too, the
+	# Gentoo toolchain already enables them (bug #978162).
+	sed -i -e 's/-pipe -O3 -flto //' -e '/-fstack/d' Makefile || die
+	if grep -qE -- '-O3|-flto|-fstack' Makefile; then
+		die "Makefile still sets -O3/-flto/-fstack-*, update the sed"
 	fi
+
+	if use test; then
+		sed -i "s/python3/${EPYTHON}/" Makefile || die
+	fi
+
+	sed -i -e '/CFLAGS/s/$/ $(CFLAGS)/' \
+		-e '/CXXFLAGS/s/$/ $(CXXFLAGS)/' \
+		-e '/LDFLAGS/s/$/ $(LDFLAGS)/' \
+		test/Makefile || die
 }
 
 hm_make() {
-	# CFLAGS/LDFLAGS come from the environment so the Makefile keeps its own.
+	# *FLAGS come from the environment so the Makefile keeps its own. PMS
+	# does not guarantee they are exported, so export them here.
+	local -x CFLAGS="${CFLAGS}" CXXFLAGS="${CXXFLAGS}" LDFLAGS="${LDFLAGS}"
 	emake \
 		CC="$(tc-getCC)" \
-		CXX="$(tc-getCC)" \
+		CXX="$(tc-getCXX)" \
 		CONFIG_NATIVE=false \
 		CONFIG_WERROR=false \
 		CONFIG_CXX_ALLOCATOR=$(usex cxx true false) \
@@ -55,7 +68,7 @@ src_compile() {
 
 src_test() {
 	# Upstream only supports testing the default variant.
-	hm_make CXX="$(tc-getCXX)" test
+	hm_make test
 }
 
 src_install() {
