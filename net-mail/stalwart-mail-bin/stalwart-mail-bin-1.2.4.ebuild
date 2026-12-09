@@ -70,17 +70,18 @@ pkg_postinst() {
 		ewarn "key again. Email.encryptAtRest and Email.encryptOnAppend moved"
 		ewarn "(Encryption.atRestEnable, per-account encryptOnAppend)."
 	fi
-	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.0; then
+	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.4; then
 		ewarn "Upgrading from ${REPLACING_VERSIONS}: default roles created by an older version"
 		ewarn "lack the newer permissions (1.1.0: sysPasskey*; 1.2.0: sysMailRule*,"
 		ewarn "sysBlockedSender*, sysSafeSender*, sysCalendarSettings*, and"
-		ewarn "sysExchangeGet/Update for admins). Start the server once with"
+		ewarn "sysExchangeGet/Update for admins; 1.2.4: sysBrandingGet/Update and"
+		ewarn "sysMessagingGateway* for admins). Start the server once with"
 		ewarn "'export STALWART_UPDATE_ROLE_PERMISSIONS=true' in /etc/conf.d/stalwart, then remove"
 		ewarn "that line. It only adds permissions a role has neither enabled nor disabled. See"
 		ewarn "https://stalw.art/docs/auth/authorization/permissions#default-roles-on-upgraded-servers"
 	fi
-	if ver_replacing -lt 1.2.0; then
-		ewarn "Stalwart 1.2.0 needs web panel 2.1.1 or later (www-apps/stalwart-webui-bin)."
+	if ver_replacing -lt 1.2.4; then
+		ewarn "Stalwart 1.2.4 needs web panel 2.2.0 or later (www-apps/stalwart-webui-bin)."
 	fi
 	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.2; then
 		ewarn "Upgrading from ${REPLACING_VERSIONS}: SMTP relay routes that used authUsername and"
@@ -93,6 +94,14 @@ pkg_postinst() {
 		ewarn "Upgrading from ${REPLACING_VERSIONS}: archiveDeletedItemsFor is renamed"
 		ewarn "archiveDeletedEmailsFor and applies to email only. Stored settings are kept, but"
 		ewarn "scripts or JSON plans that set the old name must be updated."
+	fi
+	if ver_replacing -ge 1.0 && ver_replacing -lt 1.2.4; then
+		ewarn "Upgrading from ${REPLACING_VERSIONS}: the emailAlert property of metric alerts is"
+		ewarn "renamed channel (existing alerts keep working, JSON that sets the old name must be"
+		ewarn "updated). The calendar emailTemplate, alarm template and httpRsvpTemplate overrides"
+		ewarn "are removed: emails and the RSVP page use the built-in templates with the new"
+		ewarn "branding settings. Tenant, domain and Enterprise logos move to branding and are"
+		ewarn "migrated on first start."
 	fi
 	if ver_replacing -lt 1.2.3-r1; then
 		elog "The init script now runs Stalwart under supervise-daemon, which restarts it if it"

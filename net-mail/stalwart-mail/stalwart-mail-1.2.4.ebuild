@@ -3,11 +3,11 @@
 
 EAPI=8
 
-# Source of the v1.2.3 tag (commit a0b3c630), the same commit that Stalwart's release workflow
+# Source of the v1.2.4 tag (commit efe45e29), the same commit that Stalwart's release workflow
 # signed with Sigstore for the official binaries (net-mail/stalwart-mail-bin). CRATES lists every
 # registry crate of that commit's Cargo.lock (also those for other platforms or features: cargo
 # needs the whole lock file); the cargo eclass checks each .crate against Cargo.lock.
-MY_COMMIT="a0b3c630c1dab5b43ab83e9c64246b3bc1b9850e"
+MY_COMMIT="efe45e298babd96a7c20118bdb465990ff73a754"
 # Stalwart's forks, pulled in through [patch.crates-io] in the workspace Cargo.toml.
 HICKORY_COMMIT="b58ab83a40da3a65f8bc29c8e951b612b5025659"
 # librocksdb-sys from stalwartlabs/rust-rocksdb. Its RocksDB and snappy sources are git
@@ -26,10 +26,10 @@ CRATES="
 	aes-gcm@0.11.1
 	aes@0.8.4
 	aes@0.9.4
-	ahash@0.8.15
+	ahash@0.8.16
 	aho-corasick@1.1.5
 	allocator-api2@0.2.22
-	ammonia@4.2.5
+	ammonia@4.2.6
 	android_system_properties@0.1.7
 	anyhow@1.0.105
 	ar_archive_writer@0.5.5
@@ -38,6 +38,7 @@ CRATES="
 	argon2@0.6.0
 	array-const-fn-init@0.1.1
 	array-init@2.1.0
+	arrayref@0.3.9
 	arrayvec@0.7.9
 	asn1-rs-derive@0.6.0
 	asn1-rs-impl@0.2.0
@@ -92,7 +93,7 @@ CRATES="
 	bzip2@0.6.1
 	calendrical_calculations@0.2.4
 	castaway@0.2.4
-	cc@1.12.0
+	cc@1.13.0
 	cexpr@0.6.0
 	cfb@0.14.0
 	cfg-if@1.0.5
@@ -111,7 +112,7 @@ CRATES="
 	compact_str@0.10.0
 	compression-codecs@0.4.49
 	compression-core@0.4.34
-	console@0.16.6
+	console@0.16.7
 	const-oid@0.10.3
 	const-oid@0.9.6
 	const_format@0.2.37
@@ -136,7 +137,7 @@ CRATES="
 	crossbeam-utils@0.8.23
 	crossbeam@0.8.5
 	crunchy@0.2.4
-	crypto-bigint@0.7.11
+	crypto-bigint@0.7.12
 	crypto-common@0.1.7
 	crypto-common@0.2.2
 	crypto-mac@0.10.0
@@ -145,7 +146,7 @@ CRATES="
 	csv-core@0.1.13
 	csv@1.4.0
 	ctr@0.10.1
-	ctutils@0.4.8
+	ctutils@0.4.9
 	darling@0.20.11
 	darling@0.23.0
 	darling@0.24.1
@@ -157,6 +158,7 @@ CRATES="
 	darling_macro@0.24.1
 	dary_heap@0.3.9
 	data-encoding@2.11.1
+	data-url@0.3.2
 	deadpool-postgres@0.14.2
 	deadpool-runtime@0.3.1
 	deadpool@0.13.1
@@ -189,6 +191,7 @@ CRATES="
 	encoding_rs@0.8.44
 	equivalent@1.0.3
 	errno@0.3.15
+	euclid@0.22.14
 	evalexpr@14.0.0
 	event-listener-strategy@0.5.4
 	event-listener@5.4.2
@@ -205,10 +208,11 @@ CRATES="
 	ff@0.14.0
 	fiat-crypto@0.1.20
 	fiat-crypto@0.3.0
-	find-msvc-tools@0.1.16
+	find-msvc-tools@0.1.17
 	fixed_decimal@0.7.3
 	fixedbitset@0.5.9
 	flate2@1.1.11
+	float-cmp@0.9.0
 	flume@0.11.1
 	fnv@1.0.7
 	foldhash@0.1.5
@@ -234,7 +238,7 @@ CRATES="
 	gethostname@1.1.0
 	getrandom@0.2.17
 	getrandom@0.3.4
-	getrandom@0.4.3
+	getrandom@0.4.4
 	ghash@0.6.0
 	gif@0.14.2
 	git-version-macro@0.3.9
@@ -343,6 +347,7 @@ CRATES="
 	keyed_priority_queue@0.4.2
 	konst@0.2.20
 	konst_macro_rules@0.2.19
+	kurbo@0.13.1
 	lazy_static@1.5.1
 	lber@0.5.1
 	ldap3@0.12.1
@@ -368,7 +373,7 @@ CRATES="
 	lz4_flex@0.10.0
 	lz4_flex@0.14.2
 	lzma-rust2@0.25.0
-	mail-auth@0.17.0
+	mail-auth@0.17.1
 	mail-builder@2.0.1
 	mail-parser@1.0.4
 	manyhow-macros@0.11.4
@@ -379,7 +384,7 @@ CRATES="
 	md-5@0.11.0
 	md-5@0.9.1
 	md5@0.8.1
-	memchr@2.8.3
+	memchr@2.8.4
 	memory-stats@1.2.0
 	mime@0.3.18
 	minimal-lexical@0.2.1
@@ -457,6 +462,7 @@ CRATES="
 	phf_macros@0.13.1
 	phf_shared@0.13.1
 	phf_shared@0.14.0
+	pico-args@0.5.0
 	pin-project-internal@1.2.0
 	pin-project-lite@0.2.19
 	pin-project@1.2.0
@@ -469,6 +475,7 @@ CRATES="
 	pnet_datalink@0.35.0
 	pnet_sys@0.35.0
 	png@0.18.1
+	polycool@0.4.0
 	polyval@0.7.3
 	portable-atomic-util@0.2.8
 	portable-atomic@1.15.0
@@ -491,7 +498,7 @@ CRATES="
 	proc-macro2@1.0.107
 	proxy-header@0.1.3
 	psl-types@2.0.11
-	psl@2.1.270
+	psl@2.1.274
 	psm@0.1.32
 	ptr_meta@0.3.2
 	ptr_meta_derive@0.3.2
@@ -506,7 +513,7 @@ CRATES="
 	quinn@0.11.12
 	quote@1.0.47
 	r-efi@5.3.0
-	r-efi@6.0.0
+	r-efi@7.2.0
 	r2d2@0.8.10
 	radsort@0.1.1
 	rancor@0.1.3
@@ -518,10 +525,10 @@ CRATES="
 	rand_pcg@0.10.3
 	rayon-core@1.13.0
 	rayon@1.12.0
-	rcgen@0.14.10
+	rcgen@0.14.11
 	rdkafka-sys@4.11.1+2.16.0
 	rdkafka@0.40.0
-	redis@1.8.3
+	redis@1.8.4
 	redox_syscall@0.5.18
 	redox_syscall@0.9.5
 	redox_users@0.5.3
@@ -533,7 +540,9 @@ CRATES="
 	rend@0.5.4
 	reqwest@0.13.5
 	resolv-conf@0.7.6
+	resvg@0.50.0
 	rfc6979@0.6.0
+	rgb@0.8.53
 	ring@0.17.14
 	ringbuffer-spsc@0.1.15
 	rkyv@0.8.18
@@ -542,13 +551,14 @@ CRATES="
 	roaring@0.12.0
 	rocksdb@0.25.0
 	ron@0.12.3
+	roxmltree@0.21.2
 	rsa@0.10.0
 	rsa@0.9.10
 	rsqlite-vfs@0.2.0
 	rtrb@0.4.1
 	rusqlite@0.43.0
 	rust-stemmers@1.2.0
-	rustc-hash@2.1.3
+	rustc-hash@2.1.4
 	rustc_version@0.4.1
 	rustflags@0.1.7
 	rusticata-macros@4.1.0
@@ -559,7 +569,7 @@ CRATES="
 	rustls-platform-verifier-android@0.2.0
 	rustls-platform-verifier@0.7.1
 	rustls-webpki@0.103.17
-	rustls@0.23.47
+	rustls@0.23.48
 	rustversion@1.0.23
 	rxing@0.9.4
 	ryu@1.0.23
@@ -585,7 +595,7 @@ CRATES="
 	serde_core@1.0.229
 	serde_derive@1.0.229
 	serde_derive_internals@0.30.0
-	serde_json@1.0.154
+	serde_json@1.0.157
 	serde_repr@0.1.21
 	serde_urlencoded@0.7.1
 	serde_with@3.25.0
@@ -606,7 +616,7 @@ CRATES="
 	shellexpand@3.1.2
 	shlex@1.3.0
 	shlex@2.0.1
-	signal-hook-registry@1.4.8
+	signal-hook-registry@1.4.9
 	signature@2.2.0
 	signature@3.0.0
 	simd-adler32@0.3.10
@@ -615,6 +625,7 @@ CRATES="
 	similar@2.7.0
 	similar@3.2.1
 	simple_asn1@0.6.4
+	simplecss@0.2.2
 	siphasher@1.0.4
 	slab@0.4.12
 	smallvec@1.16.6
@@ -635,14 +646,16 @@ CRATES="
 	stable_deref_trait@1.2.1
 	stacker@0.1.25
 	static_assertions@1.1.0
+	strict-num@0.1.1
 	string_cache@0.11.0
 	string_cache_codegen@0.11.2
 	stringprep@0.1.5
 	strsim@0.11.1
 	subtle@2.6.1
+	svgtypes@0.16.2
 	syn@2.0.119
 	syn@3.0.10
-	sync_wrapper@1.0.2
+	sync_wrapper@1.0.3
 	synstructure@0.13.2
 	synstructure@0.14.0
 	system-configuration-sys@0.6.0
@@ -659,6 +672,8 @@ CRATES="
 	time-core@0.1.9
 	time-macros@0.2.32
 	time@0.3.55
+	tiny-skia-path@0.12.0
+	tiny-skia@0.12.0
 	tinystr@0.8.5
 	tinyvec@1.13.3
 	tls-listener@0.11.2
@@ -713,6 +728,7 @@ CRATES="
 	unty@0.0.4
 	unzip-n@0.1.4
 	url@2.5.9
+	usvg@0.50.0
 	utf8_iter@1.1.0
 	utf_types@1.0.0
 	uuid@1.29.3
@@ -1020,10 +1036,11 @@ pkg_postinst() {
 		fi
 	done
 	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.0; then
+		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.4; then
 			ewarn "Upgrading from ${v}: default roles created by an older version lack the newer"
 			ewarn "permissions (1.1.0: sysPasskey*; 1.2.0: sysMailRule*, sysBlockedSender*,"
-			ewarn "sysSafeSender*, sysCalendarSettings*, and sysExchangeGet/Update for admins). Start"
+			ewarn "sysSafeSender*, sysCalendarSettings*, and sysExchangeGet/Update for admins;"
+			ewarn "1.2.4: sysBrandingGet/Update and sysMessagingGateway* for admins). Start"
 			ewarn "the server once with 'export STALWART_UPDATE_ROLE_PERMISSIONS=true' in"
 			ewarn "/etc/conf.d/stalwart, then remove that line. It only adds permissions a role"
 			ewarn "has neither enabled nor disabled. See"
@@ -1032,8 +1049,8 @@ pkg_postinst() {
 		fi
 	done
 	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -lt 1.2.0; then
-			ewarn "Stalwart 1.2.0 needs web panel 2.1.1 or later (www-apps/stalwart-webui-bin)."
+		if ver_test "${v}" -lt 1.2.4; then
+			ewarn "Stalwart 1.2.4 needs web panel 2.2.0 or later (www-apps/stalwart-webui-bin)."
 			break
 		fi
 	done
@@ -1052,6 +1069,17 @@ pkg_postinst() {
 			ewarn "Upgrading from ${v}: archiveDeletedItemsFor is renamed archiveDeletedEmailsFor"
 			ewarn "and applies to email only. Stored settings are kept, but scripts or JSON plans"
 			ewarn "that set the old name must be updated."
+			break
+		fi
+	done
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -ge 1.0 && ver_test "${v}" -lt 1.2.4; then
+			ewarn "Upgrading from ${v}: the emailAlert property of metric alerts is renamed"
+			ewarn "channel (existing alerts keep working, JSON that sets the old name must be"
+			ewarn "updated). The calendar emailTemplate, alarm template and httpRsvpTemplate"
+			ewarn "overrides are removed: emails and the RSVP page use the built-in templates with"
+			ewarn "the new branding settings. Tenant, domain and Enterprise logos move to branding"
+			ewarn "and are migrated on first start."
 			break
 		fi
 	done
